@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Quick Fee Estimate | Oahu Notary Services</title><meta content="Get a quick starting estimate for mobile notary, estate-planning signing, or real-estate and loan signing appointments on Oʻahu." name="description"/><link href="https://www.oahunotaryservices.com/estimate.html" rel="canonical"/><meta content="#1F4A3A" name="theme-color"/>
+<title>Estimate and Schedule | Oahu Notary Services</title><meta content="Get a quick starting estimate for mobile notary, estate-planning signing, or real-estate and loan signing appointments on Oʻahu." name="description"/><link href="https://www.oahunotaryservices.com/estimate.html" rel="canonical"/><meta content="#1F4A3A" name="theme-color"/>
 <link href="favicon.ico?v=20261013d" rel="icon" sizes="any"/>
 <link href="assets/img/favicon-32.png?v=20261013d" rel="icon" sizes="32x32" type="image/png"/>
 <link href="assets/img/favicon-16.png?v=20261013d" rel="icon" sizes="16x16" type="image/png"/>
@@ -20,15 +20,15 @@
 <div class="container nav">
 <a aria-label="Oahu Notary Services home" class="brand" href="index.html"><img alt="Oahu Notary Services" src="assets/img/oahu-notary-logo.png?v=20261013d"/></a>
 <button aria-controls="mainNav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
-<nav aria-label="Main navigation" class="nav-links" id="mainNav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="estate.html">Estate Planning</a><a href="loan-signings.html">Loan Signings</a><a href="apostille.html">Apostille</a><a href="pricing.html">General Prices</a><a class="active" href="estimate.html">Estimate</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav>
+<nav aria-label="Main navigation" class="nav-links" id="mainNav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="estate.html">Estate Planning</a><a href="loan-signings.html">Loan Signings</a><a href="apostille.html">Apostille</a><a href="pricing.html">General Prices</a><a class="active" href="estimate.html">Estimate and Schedule</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav>
 </div>
 </header>
 <main id="main">
 <section class="page-hero">
 <div class="container">
 <div class="breadcrumb"><a href="index.html">Home</a> / Estimate</div>
-<span class="eyebrow">Quick Fee Estimate</span>
-<h1>Get a quick starting estimate.</h1>
+<span class="eyebrow">Estimate and Schedule</span>
+<h1>Estimate and Schedule</h1>
 <p class="lede">Answer a few simple questions. You do not need to know every fee or document detail. We confirm the final price before you book.</p>
 </div>
 </section>
@@ -58,16 +58,16 @@
 <div class="field">
 <label for="notarialCount">3. How many signatures need notarization?</label>
 <input id="notarialCount" min="0" type="number" value="1"/>
-<small>$5 each. Not sure? Leave this at 1 and we will confirm the count from your documents.</small>
+<small>$5 each. </small>
 </div>
 <div class="field">
 <label for="witnessChoice">4. What about witnesses?</label>
 <select id="witnessChoice">
-<option value="0">No witness needed / I am not sure</option>
+<option value="0">Witness not needed.</option><option value="unsure">I’m not sure if a witness is needed (usually there is a space labeled “Witness Signature”).</option>
 <option value="client">I will provide any required witness(es)</option>
 <option value="25">I need to ask about 1 witness (+$25)</option>
 </select>
-<small>Providing your own qualified witness(es) is preferred. One witness may be available by advance arrangement.</small>
+<small>Providing your own qualified witness(es) is preferred. One witness may be available by advance arrangement; however, witness availability is more limited than notary availability and cannot be guaranteed.</small>
 </div>
 <div class="field full">
 <label for="timing">5. How soon do you need the appointment?</label>
@@ -75,14 +75,13 @@
 </div>
 <div class="field full">
 <label for="appointmentLocation">Appointment City / Neighborhood / Company / Facility</label>
-<input id="appointmentLocation" placeholder="Example: Honolulu, Kailua, Queen's Medical Center, ABC Company. Street address encouraged if known." required=""/>
+<input id="appointmentLocation" placeholder="Example: Honolulu, Kailua, Queen's Medical Center, ABC Company. Street address encouraged if known." required=""/></div><div class="field full"><label for="appointmentZip">Appointment ZIP code (required)</label><input id="appointmentZip" required inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="96826"/><small>Enter the ZIP code where you will meet the notary.</small>
 </div>
 <div class="field full estate-estimate-note" hidden="" id="estateEstimateNote">
 <div class="notice"><strong>Estate-planning appointments:</strong> Final pricing is confirmed from the appointment location, notarization count, witness needs, timing and other appointment details.</div>
 </div>
 <div class="field full">
-<details class="estimate-extras">
-<summary>Optional details — only if they apply</summary>
+<div class="estimate-extras"><h3>Additional Appointment Details</h3><p>Please review all options and select any that apply.</p>
 <div class="optional-estimate-grid">
 <div class="field">
 <label for="special">Appointment location type</label>
@@ -101,11 +100,11 @@
 </label>
 </div>
 </div>
-</details>
+</div>
 </div>
 </div>
 <div class="button-row contact-actions">
-<button class="btn btn-contact" id="sendEstimate" type="button">Email Estimate</button>
+<button class="btn btn-contact" id="sendEstimate" type="button">Email Estimate and Schedule</button>
 <a class="btn btn-contact" data-text-link="" href="#" id="textEstimate">Text</a>
 <a class="btn btn-contact" data-phone-link="">Call</a>
 </div>
@@ -136,7 +135,7 @@
 </section>
 </main><footer class="footer"><div class="container"><div class="footer-grid">
 <div class="footer-brand"><h3>Oahu Notary Services, LLC</h3><p>Mobile notary and signing services throughout Oʻahu by appointment.</p><small>Not a law firm. No legal advice or legal document preparation.</small></div>
-<div><h3>Quick Links</h3><p><a href="services.html">Services</a><br/><a href="about.html">About / Why Choose Us</a><br/><a href="estate.html">Estate Planning</a><br/><a href="loan-signings.html">Loan Signings</a><br/><a href="apostille.html">Apostille</a><br/><a href="pricing.html">General Prices</a><br/><a href="estimate.html">Estimator</a><br/><a href="policies.html">Policies</a><br/><a href="index.html#install-app">Install App</a></p></div>
+<div><h3>Quick Links</h3><p><a href="services.html">Services</a><br/><a href="about.html">About / Why Choose Us</a><br/><a href="estate.html">Estate Planning</a><br/><a href="loan-signings.html">Loan Signings</a><br/><a href="apostille.html">Apostille</a><br/><a href="pricing.html">General Prices</a><br/><a href="estimate.html">Estimate and Schedule</a><br/><a href="policies.html">Policies</a><br/><a href="index.html#install-app">Install App</a></p></div>
 <div class="footer-contact"><h3>Contact</h3><p><a data-phone-link="">808-774-6248</a><br/><a data-email-link="">OahuNotaryServices@gmail.com</a></p></div>
 <div class="footer-connect"><h3 class="connect-title">Connect With Us</h3><p class="connect-copy">Follow Oahu Notary Services</p><div class="social-links"><a class="social-link" href="https://www.facebook.com/OahuNotaryServices" rel="noopener" target="_blank"><img alt="" src="assets/img/social-facebook.svg?v=20261013d"/>Facebook</a><a class="social-link" href="https://www.instagram.com/OahuNotaryServices" rel="noopener" target="_blank"><img alt="" src="assets/img/social-instagram.svg?v=20261013d"/>Instagram</a><a class="social-link" href="https://www.linkedin.com/company/oahunotaryservices/" rel="noopener" target="_blank"><img alt="" src="assets/img/social-linkedin.svg?v=20261013d"/>LinkedIn</a></div></div>
 </div><div class="footer-bottom"><span>© 2023–<span data-year="">2026</span> Oahu Notary Services, LLC.</span><a href="privacy.html">Privacy</a><a href="policies.html">Policies</a></div></div></footer>
@@ -174,19 +173,19 @@
  form.addEventListener('input',calc); form.addEventListener('change',calc); calc();
 
  $('#sendEstimate')?.addEventListener('click',()=>{
-   if(!loc.value.trim()){loc.reportValidity();return;}
+   if(!form.reportValidity())return;
    const q=calc();
-   const body=['Oahu Notary Services quick estimate request','',
-   `Service: ${type.value}`,`Area: ${q.areaName}`,`Appointment location: ${loc.value.trim()}`,
+   const body=['Oahu Notary Services Estimate and Schedule request','',
+   `Service: ${type.value}`,`Area: ${q.areaName}`,`Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value})`,
    `Notarized signatures: ${q.units}`,`Witnesses: ${witness.options[witness.selectedIndex].text}`,
    `Timing: ${optionName(timing)}`,`Starting estimate before GET: ${fmt(q.sum)}`,'',
    'Please confirm the final price and availability.'].join('\n');
-   window.location.href=`mailto:OahuNotaryServices@gmail.com?subject=${encodeURIComponent('Quick Estimate Request')}&body=${encodeURIComponent(body)}`;
+   window.location.href=`mailto:OahuNotaryServices@gmail.com?subject=${encodeURIComponent('Estimate and Schedule Request')}&body=${encodeURIComponent(body)}`;
  });
  $('#textEstimate')?.addEventListener('click',e=>{
-   e.preventDefault(); if(!loc.value.trim()){loc.reportValidity();return;}
+   e.preventDefault(); if(!form.reportValidity())return;
    const q=calc();
-   const msg=`Hi Oahu Notary Services! I used the quick estimator for ${type.value} in ${q.areaName}. Appointment location: ${loc.value.trim()}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
+   const msg=`Hi Oahu Notary Services! I used the quick estimator for ${type.value} in ${q.areaName}. Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
    window.location.href=`sms:8087746248?&body=${encodeURIComponent(msg)}`;
  });
 })();
