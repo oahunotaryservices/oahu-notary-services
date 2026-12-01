@@ -58,15 +58,15 @@
 <div class="field">
 <label for="notarialCount">3. How many signatures need notarization?</label>
 <input id="notarialCount" min="0" type="number" value="1"/>
-<small>$5 each. </small>
+<small>$5 each.</small>
 </div>
 <div class="field">
 <label for="witnessChoice">4. What about witnesses?</label>
-<select id="witnessChoice">
+<select id="witnessChoice" hidden style="display:none">
 <option value="0">Witness not needed.</option><option value="unsure">I’m not sure if a witness is needed (usually there is a space labeled “Witness Signature”).</option>
 <option value="client">I will provide any required witness(es)</option>
 <option value="25">I need to ask about 1 witness (+$25)</option>
-</select>
+</select><div role="group" aria-label="Witness requirements" style="display:grid;gap:8px"><label class="checkbox-panel"><input type="radio" name="witnessChoiceVisible" checked onchange="document.getElementById('witnessChoice').selectedIndex=0; document.getElementById('witnessChoice').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Witness not needed.</span></label><label class="checkbox-panel"><input type="radio" name="witnessChoiceVisible"  onchange="document.getElementById('witnessChoice').selectedIndex=1; document.getElementById('witnessChoice').dispatchEvent(new Event('change',{bubbles:true}))"/><span>I’m not sure if a witness is needed (usually there is a space labeled “Witness Signature”).</span></label><label class="checkbox-panel"><input type="radio" name="witnessChoiceVisible"  onchange="document.getElementById('witnessChoice').selectedIndex=2; document.getElementById('witnessChoice').dispatchEvent(new Event('change',{bubbles:true}))"/><span>I will provide any required witness(es)</span></label><label class="checkbox-panel"><input type="radio" name="witnessChoiceVisible"  onchange="document.getElementById('witnessChoice').selectedIndex=3; document.getElementById('witnessChoice').dispatchEvent(new Event('change',{bubbles:true}))"/><span>I need to ask about 1 witness (+$25)</span></label></div>
 <small>Providing your own qualified witness(es) is preferred. One witness may be available by advance arrangement; however, witness availability is more limited than notary availability and cannot be guaranteed.</small>
 </div>
 <div class="field full">
@@ -85,7 +85,7 @@
 <div class="optional-estimate-grid">
 <div class="field">
 <label for="special">Appointment location type</label>
-<select id="special"><option data-name="Regular location / home / office" value="0">Regular location / home / office</option><option data-name="Hospital / care facility" value="0">Hospital / care facility</option><option data-name="Correctional facility" value="80">Correctional facility — +$80</option><option data-name="Hotel" value="25">Hotel — +$25</option></select>
+<select id="special" hidden style="display:none"><option data-name="Regular location / home / office" value="0">Regular location / home / office</option><option data-name="Hospital / care facility" value="0">Hospital / care facility</option><option data-name="Correctional facility" value="80">Correctional facility — +$80</option><option data-name="Hotel" value="25">Hotel — +$25</option></select><div role="group" aria-label="Appointment location type" style="display:grid;gap:8px"><label class="checkbox-panel"><input type="radio" name="specialVisible" checked onchange="document.getElementById('special').selectedIndex=0; document.getElementById('special').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Regular location / home / office</span></label><label class="checkbox-panel"><input type="radio" name="specialVisible"  onchange="document.getElementById('special').selectedIndex=1; document.getElementById('special').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Hospital / care facility</span></label><label class="checkbox-panel"><input type="radio" name="specialVisible"  onchange="document.getElementById('special').selectedIndex=2; document.getElementById('special').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Correctional facility — +$80</span></label><label class="checkbox-panel"><input type="radio" name="specialVisible"  onchange="document.getElementById('special').selectedIndex=3; document.getElementById('special').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Hotel — +$25</span></label></div>
 <small>Hospital and care-facility appointments do not have an extra location fee unless it is a full estate-planning signing.</small>
 </div>
 <div class="field">
@@ -105,7 +105,7 @@
 </div>
 <div class="button-row contact-actions">
 <button class="btn btn-contact" id="sendEstimate" type="button">Email Estimate and Schedule</button>
-<a class="btn btn-contact" data-text-link="" href="#" id="textEstimate">Text</a>
+<a class="btn btn-contact" href="#" id="textEstimate" href="#">Text Estimate and Schedule</a>
 <a class="btn btn-contact" data-phone-link="">Call</a>
 </div>
 </form>
@@ -154,7 +154,7 @@
  function calc(){
    const areaName=area.selectedOptions[0]?.dataset.name||'South Oʻahu';
    const isEstate=type.value==='Estate Planning Signing', isLoan=type.value==='Real Estate / Loan Signing';
-   loanWrap.hidden=!isLoan; estateNote.hidden=!isEstate;
+   loanWrap.hidden=!isLoan; loan.required=isLoan; estateNote.hidden=!isEstate;
    const base=isEstate?(estateBase[areaName]||0):parseFloat(area.value||'0');
    const units=Math.max(0,parseFloat(count.value||'0')), notarial=units*5;
    const pkg=isLoan?parseFloat(loan.value||'0'):0;
@@ -178,14 +178,14 @@
    const body=['Oahu Notary Services Estimate and Schedule request','',
    `Service: ${type.value}`,`Area: ${q.areaName}`,`Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value})`,
    `Notarized signatures: ${q.units}`,`Witnesses: ${witness.options[witness.selectedIndex].text}`,
-   `Timing: ${optionName(timing)}`,`Starting estimate before GET: ${fmt(q.sum)}`,'',
+   `Timing: ${optionName(timing)}`,`Location type: ${optionName(special)}`,`Pages to print: ${pages.value}`,`Scan-back: ${scan.checked?'Yes':'No'}`,`Starting estimate before GET: ${fmt(q.sum)}`,'',
    'Please confirm the final price and availability.'].join('\n');
    window.location.href=`mailto:OahuNotaryServices@gmail.com?subject=${encodeURIComponent('Estimate and Schedule Request')}&body=${encodeURIComponent(body)}`;
  });
  $('#textEstimate')?.addEventListener('click',e=>{
    e.preventDefault(); if(!form.reportValidity())return;
    const q=calc();
-   const msg=`Hi Oahu Notary Services! I used the quick estimator for ${type.value} in ${q.areaName}. Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
+   const msg=`Hi Oahu Notary Services! I used the quick estimator for ${type.value} in ${q.areaName}. Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Witnesses: ${witness.options[witness.selectedIndex].text}. Location type: ${optionName(special)}. Printing pages: ${pages.value}. Scan-back: ${scan.checked?'Yes':'No'}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
    window.location.href=`sms:8087746248?&body=${encodeURIComponent(msg)}`;
  });
 })();
