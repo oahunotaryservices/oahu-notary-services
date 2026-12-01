@@ -43,15 +43,15 @@
 <div class="field">
 <label for="estateNotarialCount">Notarized signatures</label>
 <input id="estateNotarialCount" min="0" type="number" value="1"/>
-<small>$5 each. </small>
+<small>$5 each.</small>
 </div>
 <div class="field">
 <label for="estateWitness">Witnesses</label>
-<select id="estateWitness">
+<select id="estateWitness" hidden style="display:none">
 <option value="0">Witness not needed.</option><option value="unsure">I’m not sure if a witness is needed (usually there is a space labeled “Witness Signature”).</option>
 <option value="client">I will provide required witness(es)</option>
 <option value="25">Ask about 1 witness (+$25)</option>
-</select>
+</select><div role="group" aria-label="Witness requirements" style="display:grid;gap:8px"><label class="checkbox-panel"><input type="radio" name="estateWitnessVisible" checked onchange="document.getElementById('estateWitness').selectedIndex=0; document.getElementById('estateWitness').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Witness not needed.</span></label><label class="checkbox-panel"><input type="radio" name="estateWitnessVisible"  onchange="document.getElementById('estateWitness').selectedIndex=1; document.getElementById('estateWitness').dispatchEvent(new Event('change',{bubbles:true}))"/><span>I’m not sure if a witness is needed (usually there is a space labeled “Witness Signature”).</span></label><label class="checkbox-panel"><input type="radio" name="estateWitnessVisible"  onchange="document.getElementById('estateWitness').selectedIndex=2; document.getElementById('estateWitness').dispatchEvent(new Event('change',{bubbles:true}))"/><span>I will provide required witness(es)</span></label><label class="checkbox-panel"><input type="radio" name="estateWitnessVisible"  onchange="document.getElementById('estateWitness').selectedIndex=3; document.getElementById('estateWitness').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Ask about 1 witness (+$25)</span></label></div>
 </div>
 <div class="field">
 <label for="estateTiming">Timing</label>
@@ -59,13 +59,13 @@
 </div>
 <div class="field">
 <label for="estateLocationType">Location type</label>
-<select id="estateLocationType"><option data-name="Regular location / home / office" value="0">Regular location / home / office</option><option data-name="Hospital / care facility" value="0">Hospital / care facility</option><option data-name="Correctional facility" value="80">Correctional facility — +$80</option><option data-name="Hotel" value="25">Hotel — +$25</option></select>
+<select id="estateLocationType" hidden style="display:none"><option data-name="Regular location / home / office" value="0">Regular location / home / office</option><option data-name="Hospital / care facility" value="0">Hospital / care facility</option><option data-name="Correctional facility" value="80">Correctional facility — +$80</option><option data-name="Hotel" value="25">Hotel — +$25</option></select><div role="group" aria-label="Appointment location type" style="display:grid;gap:8px"><label class="checkbox-panel"><input type="radio" name="estateLocationTypeVisible" checked onchange="document.getElementById('estateLocationType').selectedIndex=0; document.getElementById('estateLocationType').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Regular location / home / office</span></label><label class="checkbox-panel"><input type="radio" name="estateLocationTypeVisible"  onchange="document.getElementById('estateLocationType').selectedIndex=1; document.getElementById('estateLocationType').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Hospital / care facility</span></label><label class="checkbox-panel"><input type="radio" name="estateLocationTypeVisible"  onchange="document.getElementById('estateLocationType').selectedIndex=2; document.getElementById('estateLocationType').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Correctional facility — +$80</span></label><label class="checkbox-panel"><input type="radio" name="estateLocationTypeVisible"  onchange="document.getElementById('estateLocationType').selectedIndex=3; document.getElementById('estateLocationType').dispatchEvent(new Event('change',{bubbles:true}))"/><span>Hotel — +$25</span></label></div>
 </div>
 </div>
 <div class="service-estimator-note">Final pricing is confirmed from the appointment details before booking.</div>
 <div class="button-row contact-actions">
 <a class="btn btn-contact" data-email-link="" data-preserve-label="" id="estateEstimateEmail">Email Estimate and Schedule</a>
-<a class="btn btn-contact" data-text-link="" id="estateEstimateText">Text</a>
+<a class="btn btn-contact" id="estateEstimateText" href="#">Text Estimate and Schedule</a>
 <a class="btn btn-contact" data-phone-link="">Call</a>
 </div>
 </form>
@@ -114,7 +114,7 @@
  });
  $('#estateEstimateText')?.addEventListener('click',e=>{
    e.preventDefault();if(!form.reportValidity())return;const q=calc();
-   const msg=`Hi Oahu Notary Services! I used the Estate Planning estimator. Location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
+   const msg=`Hi Oahu Notary Services! I used the Estate Planning estimator. Location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Witnesses: ${witness.options[witness.selectedIndex].text}. Location type: ${place.selectedOptions[0].dataset.name}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
    window.location.href=`sms:8087746248?&body=${encodeURIComponent(msg)}`;
  });
 })();
