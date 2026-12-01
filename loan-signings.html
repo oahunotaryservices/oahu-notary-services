@@ -20,14 +20,14 @@
 <div class="container nav">
 <a aria-label="Oahu Notary Services home" class="brand" href="index.html"><img alt="Oahu Notary Services" src="assets/img/oahu-notary-logo.png?v=20261013d"/></a>
 <button aria-controls="mainNav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
-<nav aria-label="Main navigation" class="nav-links" id="mainNav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="estate.html">Estate Planning</a><a class="active" href="loan-signings.html">Loan Signings</a><a href="apostille.html">Apostille</a><a href="pricing.html">General Prices</a><a href="estimate.html">Estimate</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav>
+<nav aria-label="Main navigation" class="nav-links" id="mainNav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="estate.html">Estate Planning</a><a class="active" href="loan-signings.html">Loan Signings</a><a href="apostille.html">Apostille</a><a href="pricing.html">General Prices</a><a href="estimate.html">Estimate and Schedule</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav>
 </div>
 </header>
 <main id="main">
 <section class="page-hero photo-page-hero"><div class="container page-hero-photo-grid"><div><div class="breadcrumb"><a href="index.html">Home</a> / Loan Signings</div><span class="eyebrow">Loan &amp; Real Estate Signings</span><h1>Professional signing support for real-estate and loan packages.</h1><p class="lede">Seller packages, buyer packages, refinances, HELOCs, deeds and other coordinated signing assignments with printing, scan-back and document-return options when arranged.</p></div><div class="page-photo-card"><img alt="Real estate and loan signing documents arranged for a mobile notary appointment" src="assets/img/loan-signing-workspace.jpg?v=20261013d"/></div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Starting Pricing</span><h2 class="compact-heading">Starting package prices by service area.</h2><p>Choose the package type and service area below for a starting estimate. Additional notarizations, printing, scan-backs, rush timing, special locations or extra appointment time are added when applicable.</p></div>
 
-<div class="table-wrap"><table aria-label="Real estate and loan signing starting prices" class="pricing-table" id="loanPriceTable"></table></div><p class="small muted">Starting figures are pre-GET estimates and assume one $5 notarial signature/act. Additional notarizations are $5 each when applicable. Final pricing is confirmed from the actual package and appointment requirements.</p><div class="button-row contact-actions"><a class="btn btn-contact" data-text-link="">Text</a><a class="btn btn-contact" data-phone-link="">Call</a><a class="btn btn-estimate" href="#loan-estimator">Estimate Loan Signing</a></div></div></section><section class="section alt service-estimator-section" id="loan-estimator">
+<div class="table-wrap"><table aria-label="Real estate and loan signing starting prices" class="pricing-table" id="loanPriceTable"></table></div><p class="small muted">Starting figures are pre-GET estimates and assume one $5 notarial signature/act. Additional notarizations are $5 each when applicable. Final pricing is confirmed from the actual package and appointment requirements.</p><div class="button-row contact-actions"><a class="btn btn-contact" data-text-link="">Text</a><a class="btn btn-contact" data-phone-link="">Call</a><a class="btn btn-estimate" href="#loan-estimator">Estimate and Schedule</a></div></div></section><section class="section alt service-estimator-section" id="loan-estimator">
 <div class="container">
 <div class="section-head">
 <span class="eyebrow">Loan Signing Estimate</span>
@@ -43,7 +43,7 @@
 <div class="field">
 <label for="loanPackageQuick">Package type</label>
 <select id="loanPackageQuick"><option data-name="Single deed / small real-estate signing" value="35">Single deed / small real-estate signing — +$35</option><option data-name="Seller package" value="60">Seller package — +$60</option><option data-name="Loan modification" value="60">Loan modification — +$60</option><option data-name="Buyer / cash purchase package" value="75">Buyer / cash purchase package — +$75</option><option data-name="Refinance / HELOC package" value="90">Refinance / HELOC package — +$90</option><option data-name="Large / specialty loan package" value="110">Large / specialty loan package — +$110</option></select>
-</div><div class="field full"><label for="loanAppointmentLocation">Appointment City / Neighborhood / Company / Facility</label><input id="loanAppointmentLocation" placeholder="Street address encouraged if known." required=""/><small>Required for an accurate quote. An exact street address is encouraged but not required yet.</small></div>
+</div><div class="field full"><label for="loanAppointmentLocation">Appointment City / Neighborhood / Company / Facility</label><input id="loanAppointmentLocation" placeholder="Street address encouraged if known." required=""/></div><div class="field full"><label for="appointmentZip">Appointment ZIP code (required)</label><input id="appointmentZip" required inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="96826"/><small>Enter the ZIP code where you will meet the notary.</small><small>Required for an accurate quote. An exact street address is encouraged but not required yet.</small></div>
 <div class="field">
 <label for="loanNotarialCountQuick">Notarized signatures</label>
 <input id="loanNotarialCountQuick" min="0" type="number" value="1"/>
@@ -65,7 +65,7 @@
 </div>
 </div>
 <div class="button-row contact-actions">
-<a class="btn btn-contact" data-email-link="" data-preserve-label="" id="loanEstimateEmail">Email This Estimate</a>
+<a class="btn btn-contact" data-email-link="" data-preserve-label="" id="loanEstimateEmail">Email Estimate and Schedule</a>
 <a class="btn btn-contact" data-text-link="" id="loanEstimateText">Text</a>
 <a class="btn btn-contact" data-phone-link="">Call</a>
 <a class="btn btn-upload" data-upload-link="" rel="noopener" target="_blank">Secure Upload</a>
@@ -82,10 +82,10 @@
 </section>
 <section class="section alt"><div class="container"><div class="grid-3"><div class="card"><h3>Seller Packages</h3><p>Seller-side signing packages with notarized documents and coordinated document-return instructions.</p></div><div class="card"><h3>Buyer / Refinance / HELOC</h3><p>Longer loan packages with more signature locations, document handling and appointment time.</p></div><div class="card"><h3>Print • Sign • Scan-Back</h3><p>Printing, scan-back, drop-off and shipping coordination can be arranged when the assignment requires it.</p></div></div></div></section>
 <section class="section"><div class="container two-col"><div><span class="eyebrow">For Title, Escrow &amp; Signing Services</span><h2 class="compact-heading">Mobile signing support on Oʻahu.</h2><p>Available for coordinated signing assignments that require careful document handling, clear communication and timely completion.</p><div><span class="service-tag">Hawaiʻi Notary Public</span><span class="service-tag">E&amp;O Insured</span><span class="service-tag">Background Screened</span><span class="service-tag">Mobile Throughout Oʻahu</span><span class="service-tag">Printing</span><span class="service-tag">Scan-Back</span></div></div><div class="card"><h3>Send the assignment details</h3><p>For the most accurate quote, include the signing type, appointment address, signer count, approximate page count, printing requirements, scan-back requirement, shipping or drop-off instructions and deadline.</p><div class="button-row contact-actions"><a class="btn btn-upload" data-upload-link="" rel="noopener" target="_blank">Secure Upload</a><a class="btn btn-contact" data-email-link="">Email Us</a></div></div></div></section>
-<section class="cta-band"><div class="container"><h2 class="compact-heading">Need a loan or real-estate signing on Oʻahu?</h2><p>Send the package type, location and timing so we can confirm the correct starting fee and availability.</p><div class="button-row contact-actions"><a class="btn btn-contact" data-text-link="">Text</a><a class="btn btn-contact" data-phone-link="">Call</a><a class="btn btn-estimate" href="#loan-estimator">Estimate Loan Signing</a></div></div></section>
+<section class="cta-band"><div class="container"><h2 class="compact-heading">Need a loan or real-estate signing on Oʻahu?</h2><p>Send the package type, location and timing so we can confirm the correct starting fee and availability.</p><div class="button-row contact-actions"><a class="btn btn-contact" data-text-link="">Text</a><a class="btn btn-contact" data-phone-link="">Call</a><a class="btn btn-estimate" href="#loan-estimator">Estimate and Schedule</a></div></div></section>
 </main><footer class="footer"><div class="container"><div class="footer-grid">
 <div class="footer-brand"><h3>Oahu Notary Services, LLC</h3><p>Mobile notary and signing services throughout Oʻahu by appointment.</p><small>Not a law firm. No legal advice or legal document preparation.</small></div>
-<div><h3>Quick Links</h3><p><a href="services.html">Services</a><br/><a href="about.html">About / Why Choose Us</a><br/><a href="estate.html">Estate Planning</a><br/><a href="loan-signings.html">Loan Signings</a><br/><a href="apostille.html">Apostille</a><br/><a href="pricing.html">General Prices</a><br/><a href="estimate.html">Estimator</a><br/><a href="policies.html">Policies</a><br/><a href="index.html#install-app">Install App</a></p></div>
+<div><h3>Quick Links</h3><p><a href="services.html">Services</a><br/><a href="about.html">About / Why Choose Us</a><br/><a href="estate.html">Estate Planning</a><br/><a href="loan-signings.html">Loan Signings</a><br/><a href="apostille.html">Apostille</a><br/><a href="pricing.html">General Prices</a><br/><a href="estimate.html">Estimate and Schedule</a><br/><a href="policies.html">Policies</a><br/><a href="index.html#install-app">Install App</a></p></div>
 <div class="footer-contact"><h3>Contact</h3><p><a data-phone-link="">808-774-6248</a><br/><a data-email-link="">OahuNotaryServices@gmail.com</a></p></div>
 <div class="footer-connect"><h3 class="connect-title">Connect With Us</h3><p class="connect-copy">Follow Oahu Notary Services</p><div class="social-links"><a class="social-link" href="https://www.facebook.com/OahuNotaryServices" rel="noopener" target="_blank"><img alt="" src="assets/img/social-facebook.svg?v=20261013d"/>Facebook</a><a class="social-link" href="https://www.instagram.com/OahuNotaryServices" rel="noopener" target="_blank"><img alt="" src="assets/img/social-instagram.svg?v=20261013d"/>Instagram</a><a class="social-link" href="https://www.linkedin.com/company/oahunotaryservices/" rel="noopener" target="_blank"><img alt="" src="assets/img/social-linkedin.svg?v=20261013d"/>LinkedIn</a></div></div>
 </div><div class="footer-bottom"><span>© 2023–<span data-year="">2026</span> Oahu Notary Services, LLC.</span><a href="privacy.html">Privacy</a><a href="policies.html">Policies</a></div></div></footer><script src="assets/js/site-v518.js?v=20261013d"></script><script>
@@ -109,17 +109,17 @@
  }
  form.addEventListener('input',calc);form.addEventListener('change',calc);calc();
  $('#loanEstimateEmail')?.addEventListener('click',e=>{
-   e.preventDefault();if(!loc.value.trim()){loc.reportValidity();return;}const q=calc();
-   const body=['Loan / real-estate signing estimate request','',`Appointment area: ${area.selectedOptions[0].dataset.name}`,
-   `Appointment location: ${loc.value.trim()}`,`Package: ${pkg.selectedOptions[0].dataset.name}`,
+   e.preventDefault();if(!form.reportValidity())return;const q=calc();
+   const body=['Loan / real-estate Estimate and Schedule request','',`Appointment area: ${area.selectedOptions[0].dataset.name}`,
+   `Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value})`,`Package: ${pkg.selectedOptions[0].dataset.name}`,
    `Notarized signatures: ${q.units}`,`Timing: ${timing.selectedOptions[0].dataset.name}`,
    `Pages to print: ${q.pageCount}`,`Scan-back: ${scan.checked?'Yes':'No'}`,
    `Starting estimate before GET: ${fmt(q.sum)}`,'','Please confirm the final fee and assignment requirements.'].join('\n');
-   window.location.href=`mailto:OahuNotaryServices@gmail.com?subject=${encodeURIComponent('Loan Signing Estimate')}&body=${encodeURIComponent(body)}`;
+   window.location.href=`mailto:OahuNotaryServices@gmail.com?subject=${encodeURIComponent('Estimate and Schedule Request')}&body=${encodeURIComponent(body)}`;
  });
  $('#loanEstimateText')?.addEventListener('click',e=>{
-   e.preventDefault();if(!loc.value.trim()){loc.reportValidity();return;}const q=calc();
-   const msg=`Hi Oahu Notary Services! I used the Loan Signing estimator. ${pkg.selectedOptions[0].dataset.name}, ${area.selectedOptions[0].dataset.name}. Location: ${loc.value.trim()}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
+   e.preventDefault();if(!form.reportValidity())return;const q=calc();
+   const msg=`Hi Oahu Notary Services! I used the Loan Signing estimator. ${pkg.selectedOptions[0].dataset.name}, ${area.selectedOptions[0].dataset.name}. Location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
    window.location.href=`sms:8087746248?&body=${encodeURIComponent(msg)}`;
  });
 })();
