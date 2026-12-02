@@ -13,7 +13,7 @@ const ONS = {
     'East Oʻahu': 80,
     'Central Oʻahu': 90,
     'West Oʻahu': 95,
-    'North Oʻahu': 130
+    'North Oʻahu': 150
   },
 
   // Estate-planning signing starting prices by service area.
@@ -22,7 +22,7 @@ const ONS = {
     'East Oʻahu': 100,
     'Central Oʻahu': 115,
     'West Oʻahu': 120,
-    'North Oʻahu': 150
+    'North Oʻahu': 175
   },
 
   // Hawaiʻi statutory notarial fee used by the estimator.
