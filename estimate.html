@@ -48,7 +48,7 @@
 </div>
 <div class="field full">
 <label for="serviceArea">2. Where is the appointment?</label>
-<select id="serviceArea" required=""><option data-name="South Oʻahu" value="65">Town / South Oʻahu — $65</option><option data-name="East Oʻahu" value="80">East Oʻahu — $80</option><option data-name="Central Oʻahu" value="90">Central Oʻahu — $90</option><option data-name="West Oʻahu" value="95">West Oʻahu — $95</option><option data-name="North Oʻahu" value="130">North Oʻahu — $130</option></select>
+<select id="serviceArea" required=""><option data-name="South Oʻahu" value="65">Town / South Oʻahu — $65</option><option data-name="East Oʻahu" value="80">East Oʻahu — $80</option><option data-name="Central Oʻahu" value="90">Central Oʻahu — $90</option><option data-name="West Oʻahu" value="95">West Oʻahu — $95</option><option data-name="North Oʻahu" value="150">North Oʻahu — $150</option></select>
 <small>Choose the closest area. Exact travel pricing is confirmed from the appointment address.</small>
 </div>
 <div class="field full" hidden="" id="loanPackageWrap">
@@ -149,7 +149,7 @@
  count=$('#notarialCount'),witness=$('#witnessChoice'),timing=$('#timing'),special=$('#special'),
  pages=$('#printPages'),scan=$('#scanBack'),loc=$('#appointmentLocation'),
  estateNote=$('#estateEstimateNote'),total=$('#estimateTotal'),lines=$('#estimateLines');
- const estateBase={'South Oʻahu':95,'East Oʻahu':100,'Central Oʻahu':115,'West Oʻahu':120,'North Oʻahu':150};
+ const estateBase={'South Oʻahu':95,'East Oʻahu':100,'Central Oʻahu':115,'West Oʻahu':120,'North Oʻahu':175};
 
  function calc(){
    const areaName=area.selectedOptions[0]?.dataset.name||'South Oʻahu';
