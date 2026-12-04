@@ -1,3 +1,45 @@
+
+// Privacy-conscious GA4 tracking: only fixed event names and approved categories.
+(function setupONSAnalytics(){
+  if(location.protocol!=='https:' || !['www.oahunotaryservices.com','oahunotaryservices.com'].includes(location.hostname)) return;
+  if(navigator.globalPrivacyControl || navigator.doNotTrack==='1') return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments);};
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id=G-WQ8NF9MCG3';
+  document.head.appendChild(tag);
+  const cleanRef=(()=>{try{return document.referrer?new URL(document.referrer).origin+'/':'';}catch(e){return '';}})();
+  window.gtag('js',new Date());
+  window.gtag('config','G-WQ8NF9MCG3',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:cleanRef});
+  window.gtag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:cleanRef});
+  window.onsAnalyticsEvent=function(name,params){
+    window.gtag('event',name,Object.assign({page_location:location.origin+location.pathname,page_referrer:cleanRef},params||{}));
+  };
+  document.addEventListener('click',function(e){
+    const a=e.target.closest?.('a');
+    if(!a || ['textEstimate','sendEstimate'].includes(a.id)) return;
+    const href=a.getAttribute('href')||'';
+    let event='';
+    if(a.hasAttribute('data-phone-link')||href.startsWith('tel:')) event='phone_click';
+    else if(a.hasAttribute('data-text-link')||href.startsWith('sms:')) event='text_click';
+    else if(a.hasAttribute('data-email-link')||href.startsWith('mailto:')) event='email_click';
+    else if(a.hasAttribute('data-upload-link')) event='secure_upload_click';
+    else if(/^(?:\.\/|\/)?estimate\.html(?:#.*)?$/.test(href)) event='estimate_click';
+    if(event) window.onsAnalyticsEvent(event);
+  },true);
+  document.addEventListener('DOMContentLoaded',function(){
+    const form=document.querySelector('#estimateForm');
+    if(form){
+      form.addEventListener('input',()=>window.onsAnalyticsEvent('estimate_start'),{once:true});
+      const type=document.querySelector('#serviceType');
+      type?.addEventListener('change',()=>{
+        const categories={'Standard Mobile Notary':'mobile_notary','Estate Planning Signing':'estate_planning','Real Estate / Loan Signing':'loan_signing'};
+        if(categories[type.value]) window.onsAnalyticsEvent('service_selected',{service_category:categories[type.value]});
+      });
+    }
+  });
+})();
 const ONS = {
   phoneDisplay: '808-774-6248',
   phone: '+18087746248',
@@ -113,6 +155,7 @@ function setupContactForm(){
   if(!form)return;
   form.addEventListener('submit',e=>{
     e.preventDefault();
+    window.onsAnalyticsEvent?.('contact_request_intent');
     const fd=new FormData(form);
     const lines=[
       `Name: ${fd.get('name')||''}`,
