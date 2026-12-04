@@ -1,4 +1,4 @@
-const CACHE_NAME='ons-20261013d';
+const CACHE_NAME='ons-20261204-analytics';
 const CORE=[
   '/',
   '/index.html',
