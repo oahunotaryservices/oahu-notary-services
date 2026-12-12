@@ -75,7 +75,7 @@
 </div>
 <div class="field full">
 <label for="appointmentLocation">Appointment City / Neighborhood / Company / Facility</label>
-<input id="appointmentLocation" placeholder="Example: Honolulu, Kailua, Queen's Medical Center, ABC Company. Street address encouraged if known." required=""/></div><div class="field full"><label for="appointmentZip">Appointment ZIP code (required)</label><input id="appointmentZip" required inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="96826"/><small>Enter the ZIP code where you will meet the notary.</small>
+<input id="appointmentLocation" placeholder="Example: Honolulu, Kailua, Queen's Medical Center, ABC Company. Street address encouraged if known." required=""/></div><div class="field full"><label for="appointmentZip">Appointment ZIP code (required)</label><input id="appointmentZip" required inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="96826"/><small>Enter the ZIP code where you will meet the notary.</small></div><div class="field"><label for="appointmentDate">Preferred appointment date (required)</label><input id="appointmentDate" type="date" required /></div><div class="field"><label for="appointmentTime">Preferred appointment time (required)</label><input id="appointmentTime" type="time" required /><small>Hawaiʻi local time. Your appointment is not confirmed until we respond.</small></div><div class="field full"><label for="appointmentDocument">Document type / appointment details</label><input id="appointmentDocument" placeholder="Example: Power of attorney, affidavit, trust" />
 </div>
 <div class="field full estate-estimate-note" hidden="" id="estateEstimateNote">
 <div class="notice"><strong>Estate-planning appointments:</strong> Final pricing is confirmed from the appointment location, notarization count, witness needs, timing and other appointment details.</div>
@@ -151,6 +151,12 @@
  estateNote=$('#estateEstimateNote'),total=$('#estimateTotal'),lines=$('#estimateLines');
  const estateBase={'South Oʻahu':95,'East Oʻahu':100,'Central Oʻahu':115,'West Oʻahu':120,'North Oʻahu':175};
 
+
+ const dateField=$('#appointmentDate'), timeField=$('#appointmentTime');
+ const hawaiiNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Pacific/Honolulu',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(' ','T');
+ function validateAppointment(){dateField.min=hawaiiNow().slice(0,10);timeField.setCustomValidity(dateField.value && timeField.value && dateField.value+'T'+timeField.value < hawaiiNow()?'Please select a future appointment time in Hawaiʻi.':'');return form.reportValidity();}
+ dateField.min=hawaiiNow().slice(0,10);
+ function preferredAppointment(){return new Date(dateField.value+'T'+timeField.value+':00-10:00').toLocaleString('en-US',{timeZone:'Pacific/Honolulu',weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' HST';}
  function calc(){
    const areaName=area.selectedOptions[0]?.dataset.name||'South Oʻahu';
    const isEstate=type.value==='Estate Planning Signing', isLoan=type.value==='Real Estate / Loan Signing';
@@ -173,21 +179,21 @@
  form.addEventListener('input',calc); form.addEventListener('change',calc); calc();
 
  $('#sendEstimate')?.addEventListener('click',()=>{
-   if(!form.reportValidity())return;
+   if(!validateAppointment())return;
    window.onsAnalyticsEvent?.('estimate_request_intent',{contact_method:'email'});
    const q=calc();
-   const body=['Oahu Notary Services Estimate and Schedule request','',
+   const body=['Oahu Notary Services Estimate and Schedule request','',`Preferred appointment: ${preferredAppointment()}`,`Document details: ${$('#appointmentDocument').value.trim() || 'Not provided'}`,
    `Service: ${type.value}`,`Area: ${q.areaName}`,`Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value})`,
-   `Notarized signatures: ${q.units}`,`Witnesses: ${witness.options[witness.selectedIndex].text}`,
+   `Loan package: ${type.value==='Real Estate / Loan Signing'?optionName(loan):'Not applicable'}`,`Notarized signatures: ${q.units}`,`Witnesses: ${witness.options[witness.selectedIndex].text}`,
    `Timing: ${optionName(timing)}`,`Location type: ${optionName(special)}`,`Pages to print: ${pages.value}`,`Scan-back: ${scan.checked?'Yes':'No'}`,`Starting estimate before GET: ${fmt(q.sum)}`,'',
    'Please confirm the final price and availability.'].join('\n');
    window.location.href=`mailto:OahuNotaryServices@gmail.com?subject=${encodeURIComponent('Estimate and Schedule Request')}&body=${encodeURIComponent(body)}`;
  });
  $('#textEstimate')?.addEventListener('click',e=>{
-   e.preventDefault(); if(!form.reportValidity())return;
+   e.preventDefault(); if(!validateAppointment())return;
    window.onsAnalyticsEvent?.('estimate_request_intent',{contact_method:'text'});
    const q=calc();
-   const msg=`Hi Oahu Notary Services! I used the quick estimator for ${type.value} in ${q.areaName}. Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Witnesses: ${witness.options[witness.selectedIndex].text}. Location type: ${optionName(special)}. Printing pages: ${pages.value}. Scan-back: ${scan.checked?'Yes':'No'}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
+   const msg=`Hi Oahu Notary Services! I used Estimate and Schedule for ${type.value} in ${q.areaName}. Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Witnesses: ${witness.options[witness.selectedIndex].text}. Location type: ${optionName(special)}. Printing pages: ${pages.value}. Scan-back: ${scan.checked?'Yes':'No'}. Preferred appointment: ${preferredAppointment()}. Document details: ${$('#appointmentDocument').value.trim() || 'Not provided'}. ${[`Notarized signatures: ${q.units}`,`Timing: ${optionName(timing)}`,`Loan package: ${type.value==='Real Estate / Loan Signing'?optionName(loan):'Not applicable'}`].join('. ')}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
    window.location.href=`sms:8087746248?&body=${encodeURIComponent(msg)}`;
  });
 })();
