@@ -39,7 +39,7 @@
 <div class="field full">
 <label for="estateArea">Appointment area</label>
 <select id="estateArea"><option data-name="South Oʻahu" value="95">Town / South Oʻahu — $95</option><option data-name="East Oʻahu" value="100">East Oʻahu — $100</option><option data-name="Central Oʻahu" value="115">Central Oʻahu — $115</option><option data-name="West Oʻahu" value="120">West Oʻahu — $120</option><option data-name="North Oʻahu" value="175">North Oʻahu — $175</option></select>
-</div><div class="field full"><label for="estateAppointmentLocation">Appointment City / Neighborhood / Company / Facility</label><input id="estateAppointmentLocation" placeholder="Street address encouraged if known." required=""/></div><div class="field full"><label for="appointmentZip">Appointment ZIP code (required)</label><input id="appointmentZip" required inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="96826"/><small>Enter the ZIP code where you will meet the notary.</small><small>Required for an accurate quote. An exact street address is encouraged but not required yet.</small></div>
+</div><div class="field full"><label for="estateAppointmentLocation">Appointment City / Neighborhood / Company / Facility</label><input id="estateAppointmentLocation" placeholder="Street address encouraged if known." required=""/></div><div class="field full"><label for="appointmentZip">Appointment ZIP code (required)</label><input id="appointmentZip" required inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="96826"/><small>Enter the ZIP code where you will meet the notary.</small></div><div class="field"><label for="appointmentDate">Preferred appointment date (required)</label><input id="appointmentDate" type="date" required /></div><div class="field"><label for="appointmentTime">Preferred appointment time (required)</label><input id="appointmentTime" type="time" required /><small>Hawaiʻi local time. Your appointment is not confirmed until we respond.</small></div><div class="field full"><label for="appointmentDocument">Document type / appointment details</label><input id="appointmentDocument" placeholder="Example: Power of attorney, affidavit, trust" /><small>Required for an accurate quote. An exact street address is encouraged but not required yet.</small></div>
 <div class="field">
 <label for="estateNotarialCount">Notarized signatures</label>
 <input id="estateNotarialCount" min="0" type="number" value="1"/>
@@ -92,6 +92,12 @@
  const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD'});
  const area=$('#estateArea'),loc=$('#estateAppointmentLocation'),count=$('#estateNotarialCount'),witness=$('#estateWitness'),
  timing=$('#estateTiming'),place=$('#estateLocationType'),total=$('#estateEstimateTotal'),lines=$('#estateEstimateLines');
+
+ const dateField=$('#appointmentDate'), timeField=$('#appointmentTime');
+ const hawaiiNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Pacific/Honolulu',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(' ','T');
+ function validateAppointment(){dateField.min=hawaiiNow().slice(0,10);timeField.setCustomValidity(dateField.value && timeField.value && dateField.value+'T'+timeField.value < hawaiiNow()?'Please select a future appointment time in Hawaiʻi.':'');return form.reportValidity();}
+ dateField.min=hawaiiNow().slice(0,10);
+ function preferredAppointment(){return new Date(dateField.value+'T'+timeField.value+':00-10:00').toLocaleString('en-US',{timeZone:'Pacific/Honolulu',weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' HST';}
  function calc(){
    const base=parseFloat(area.value||'0'),units=Math.max(0,parseFloat(count.value||'0')),notarial=units*5,
    witnessFee=witness.value==='25'?25:0,timingFee=parseFloat(timing.value||'0'),placeFee=parseFloat(place.value||'0'),
@@ -104,8 +110,8 @@
  }
  form.addEventListener('input',calc);form.addEventListener('change',calc);calc();
  $('#estateEstimateEmail')?.addEventListener('click',e=>{
-   e.preventDefault();if(!form.reportValidity())return; const q=calc();
-   const body=['Estate-planning Estimate and Schedule request','',`Appointment area: ${area.selectedOptions[0].dataset.name}`,
+   e.preventDefault();if(!validateAppointment())return; const q=calc();
+   const body=['Estate-planning Estimate and Schedule request','',`Preferred appointment: ${preferredAppointment()}`,`Document details: ${$('#appointmentDocument').value.trim() || 'Not provided'}`,`Appointment area: ${area.selectedOptions[0].dataset.name}`,
    `Appointment location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value})`,`Notarized signatures: ${q.units}`,
    `Witnesses: ${witness.options[witness.selectedIndex].text}`,`Timing: ${timing.selectedOptions[0].dataset.name}`,
    `Location type: ${place.selectedOptions[0].dataset.name}`,`Starting estimate before GET: ${fmt(q.sum)}`,'',
@@ -113,8 +119,8 @@
    window.location.href=`mailto:OahuNotaryServices@gmail.com?subject=${encodeURIComponent('Estimate and Schedule Request')}&body=${encodeURIComponent(body)}`;
  });
  $('#estateEstimateText')?.addEventListener('click',e=>{
-   e.preventDefault();if(!form.reportValidity())return;const q=calc();
-   const msg=`Hi Oahu Notary Services! I used the Estate Planning estimator. Location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Witnesses: ${witness.options[witness.selectedIndex].text}. Location type: ${place.selectedOptions[0].dataset.name}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
+   e.preventDefault();if(!validateAppointment())return;const q=calc();
+   const msg=`Hi Oahu Notary Services! I used the Estate Planning estimator. Location: ${loc.value.trim()} (ZIP: ${$('#appointmentZip').value}). Witnesses: ${witness.options[witness.selectedIndex].text}. Location type: ${place.selectedOptions[0].dataset.name}. Preferred appointment: ${preferredAppointment()}. Document details: ${$('#appointmentDocument').value.trim() || 'Not provided'}. ${[`Notarized signatures: ${q.units}`,`Timing: ${timing.selectedOptions[0].dataset.name}`].join('. ')}. Starting estimate before GET: ${fmt(q.sum)}. Please confirm final price and availability.`;
    window.location.href=`sms:8087746248?&body=${encodeURIComponent(msg)}`;
  });
 })();
